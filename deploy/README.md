@@ -68,7 +68,7 @@ Mehrmals aufrufen schadet nicht. Tailscale startet ohne `--accept-routes`, damit
 
 ## Überwachung
 
-Prometheus und Loki laufen im gemeinsamen Monitoring-LXC `monitoring` (Steckbrief und Quelle: [`Marcel-B/YuE-UI` → `deploy/monitoring/`](https://github.com/Marcel-B/YuE-UI/tree/main/deploy/monitoring)). Angebunden ist nur die Produktion slipways.de (im Tailnet `slipways-1`), nicht die Test-Stage im Proxmox-LXC, damit sich die Daten nicht mischen. Was die API misst, steht im [README](../README.md#überwachung).
+Prometheus und Loki laufen im gemeinsamen Monitoring-LXC `monitoring` (Steckbrief und Quelle: [`Marcel/monitoring` in Gitea](https://gitea.idsrv.info/Marcel/monitoring)). Angebunden ist nur die Produktion slipways.de (im Tailnet `slipways-1`), nicht die Test-Stage im Proxmox-LXC, damit sich die Daten nicht mischen. Was die API misst, steht im [README](../README.md#überwachung).
 
 **Messwerte.** Mit `deploy/compose.lxc.yaml` gibt die API `/metrics` nur auf `127.0.0.1:9464` frei (`SLIPWAYS_METRICS_PORT`). Ins Tailnet bringt es `tailscale serve`, mit HTTPS und nur für Geräte im Tailnet. Auf slipways-1 läuft Tailscale direkt auf dem Server:
 
